@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonderland Beauty Salon | Los Angeles | Premium Beauty Services</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23D4AF37'>✨</text></svg>">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-teal: #1A3B4D;
+            --teal: #2C5F6E;
+            --gold: #D4AF37;
+            --champagne: #F7E7D9;
+            --cream: #FDF9F5;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray: #666666;
+            --text-dark: #2C3E50;
+            --shadow-sm: 0 5px 20px rgba(26,59,77,0.1);
+            --shadow-md: 0 10px 30px rgba(26,59,77,0.15);
+            --shadow-lg: 0 20px 40px rgba(26,59,77,0.2);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--cream);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: rgba(26,59,77,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-size: 2rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav a:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(115deg, rgba(26,59,77,0.9) 0%, rgba(44,95,110,0.7) 100%), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            position: relative;
+            margin-top: 0;
+        }
+
+        .hero::before {
+            content: '✨';
+            position: absolute;
+            right: 5%;
+            top: 20%;
+            font-size: 15rem;
+            opacity: 0.1;
+            transform: rotate(15deg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(15deg) translateY(0); }
+            50% { transform: rotate(15deg) translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: block;
+            font-size: 3.5rem;
+            font-weight: 300;
+        }
+
+        .hero .tagline {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            color: var(--champagne);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.8rem;
+            background: var(--gold);
+            color: var(--deep-teal);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212,175,55,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--deep-teal);
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2 span {
+            color: var(--gold);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(26,59,77,0.8), transparent);
+        }
+
+        .service-content {
+            padding: 2rem;
+            background: var(--white);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -50px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-icon i {
+            font-size: 1.8rem;
+            color: var(--deep-teal);
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed var(--champagne);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+
+        .service-list i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        /* ===== DEALS SECTION ===== */
+        .deals-section {
+            background: linear-gradient(135deg, var(--deep-teal) 0%, var(--teal) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deals-section::before {
+            content: '✨';
+            position: absolute;
+            left: -50px;
+            top: -50px;
+            font-size: 20rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .deals-section .section-title h2 {
+            color: var(--white);
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .deal-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid rgba(212,175,55,0.3);
+            color: var(--white);
+        }
+
+        .deal-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            border-color: var(--gold);
+        }
+
+        .deal-card h3 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .deal-list {
+            list-style: none;
+        }
+
+        .deal-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .deal-list li:last-child {
+            border-bottom: none;
+        }
+
+        .deal-badge {
+            background: var(--gold);
+            color: var(--deep-teal);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ===== COMBO PACKAGES ===== */
+        .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .combo-card {
+            background: linear-gradient(135deg, var(--deep-teal), var(--teal));
+            color: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+
+        .combo-card:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .combo-card::before {
+            content: '✨';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 8rem;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .combo-card h4 {
+            color: var(--gold);
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .combo-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 1rem 0;
+        }
+
+        /* ===== ANNUAL PACKAGES ===== */
+        .annual-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .annual-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .annual-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .annual-card h4 {
+            color: var(--deep-teal);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .annual-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 1rem 0;
+        }
+
+        /* ===== ABOUT SECTION 1 ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-card::before {
+            content: '✨';
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 6rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--champagne);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--gold);
+            transform: scale(1.1);
+        }
+
+        .feature-icon i {
+            font-size: 2.5rem;
+            color: var(--deep-teal);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon i {
+            color: var(--white);
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* ===== ABOUT SECTION 2 (MEET THE TEAM) ===== */
+        .about-section-2 {
+            background: var(--champagne);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+
+        .team-info {
+            padding: 2rem;
+        }
+
+        .team-info h3 {
+            font-size: 1.6rem;
+            color: var(--deep-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-info .role {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .team-social a {
+            width: 36px;
+            height: 36px;
+            background: var(--champagne);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-teal);
+            transition: var(--transition);
+        }
+
+        .team-social a:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* ===== INSTAGRAM SECTION ===== */
+        .instagram-section {
+            background: linear-gradient(115deg, var(--deep-teal) 0%, var(--teal) 100%);
+            color: var(--white);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .instagram-section::before {
+            content: '✨';
+            position: absolute;
+            left: 5%;
+            top: 10%;
+            font-size: 15rem;
+            opacity: 0.1;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .instagram-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .instagram-content h2 {
+            color: var(--white);
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .instagram-content h2 span {
+            color: var(--gold);
+        }
+
+        .instagram-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .instagram-grid img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .instagram-grid img:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--gold);
+            color: var(--deep-teal);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--deep-teal);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--champagne);
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--gold);
+            color: var(--deep-teal);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--deep-teal), var(--teal));
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info h3 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .contact-info-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(10px);
+        }
+
+        .contact-info-item i {
+            font-size: 1.2rem;
+            color: var(--gold);
+            width: 24px;
+        }
+
+        .contact-info-item a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--deep-teal);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-col a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(212,175,55,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--gold);
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--deep-teal);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212,175,55,0.3);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .services-grid,
+            .deals-grid,
+            .features-grid,
+            .team-grid,
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .combo-grid,
+            .annual-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .nav.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--deep-teal);
+                padding: 2rem;
+                gap: 1rem;
+                text-align: center;
+                border-top: 2px solid var(--gold);
+            }
+            
+            .services-grid,
+            .deals-grid,
+            .features-grid,
+            .team-grid,
+            .combo-grid,
+            .annual-grid,
+            .footer-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.6rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero h1 span {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .service-card h3 {
+                font-size: 1.5rem;
+            }
+            .contact-info,.contact-form{
+                padding: 15px;
+            }
+            .teams{
+                
+            }
+            .team-image {
+                height: 250px;
+                
+            
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">WONDERLAND <span>✨</span></a>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav" id="nav">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#deals">Special Deals</a>
+                <a href="#about">About</a>
+                <a href="#team">Our Team</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Beauty salon in <span>Los Angeles</span></h1>
+                    <div class="tagline">Restoring faith in wizards ✨</div>
+                    <p>Experience premium beauty services in a magical atmosphere. From haircuts to spa treatments, we bring out your inner glow.</p>
+                    <div class="hero-buttons">
+                        <a href="#services" class="btn">Explore Services</a>
+                        <a href="#deals" class="btn btn-outline">Special Offers</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our <span>Services</span></h2>
+                    <p>We work hard every day to make the life of our clients better and happier</p>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- Hair Services -->
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=1887&auto=format&fit=crop" alt="Hair Services">
+                        </div>
+                        <div class="service-content">
+                            <div class="service-icon">
+                                <i class="fas fa-cut"></i>
+                            </div>
+                            <h3>Hair</h3>
+                            <ul class="service-list">
+                                <li><i class="fas fa-check"></i> Haircuts and trims</li>
+                                <li><i class="fas fa-check"></i> Coloring & Highlights</li>
+                                <li><i class="fas fa-check"></i> Straightening Treatments</li>
+                                <li><i class="fas fa-check"></i> Hair Extensions</li>
+                                <li><i class="fas fa-check"></i> Perms & Blow Dry</li>
+                                <li><i class="fas fa-check"></i> Hair Treatments</li>
+                                <li><i class="fas fa-check"></i> Braids & Beard Grooming</li>
+                                <li><i class="fas fa-check"></i> Special Occasions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Nail Services -->
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://media.allure.com/photos/68c976eeb532b41f36f2ff5c/2:3/w_2721,h_4081,c_limit/trend%20pink%20nails.jpg" alt="Nail Services">
+                        </div>
+                        <div class="service-content">
+                            <div class="service-icon">
+                                <i class="fas fa-hand-sparkles"></i>
+                            </div>
+                            <h3>Nail</h3>
+                            <ul class="service-list">
+                                <li><i class="fas fa-check"></i> Manicure & Pedicure</li>
+                                <li><i class="fas fa-check"></i> Shellac</li>
+                                <li><i class="fas fa-check"></i> Acrylic Extensions</li>
+                                <li><i class="fas fa-check"></i> Gel Extensions</li>
+                                <li><i class="fas fa-check"></i> Nail Design</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Spa Services -->
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1887&auto=format&fit=crop" alt="Spa Services">
+                        </div>
+                        <div class="service-content">
+                            <div class="service-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h3>Spa</h3>
+                            <ul class="service-list">
+                                <li><i class="fas fa-check"></i> Deep Pore Cleansing Facial</li>
+                                <li><i class="fas fa-check"></i> European & Acne Facial</li>
+                                <li><i class="fas fa-check"></i> Hydrating Facial</li>
+                                <li><i class="fas fa-check"></i> Microdermabrasion</li>
+                                <li><i class="fas fa-check"></i> Glycolic Peel</li>
+                                <li><i class="fas fa-check"></i> Eye Treatment</li>
+                                <li><i class="fas fa-check"></i> Facial Massages</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Deals Section -->
+        <section class="section deals-section" id="deals">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Special <span>Deals</span> ✨</h2>
+                    <p>Check out our exclusive offers and discounts</p>
+                </div>
+
+                <div class="deals-grid">
+                    <!-- Discounts Card -->
+                    <div class="deal-card">
+                        <h3>Discounts</h3>
+                        <ul class="deal-list">
+                            <li>Military <span class="deal-badge">10%</span></li>
+                            <li>Students <span class="deal-badge">5%</span></li>
+                            <li>Senior <span class="deal-badge">10%</span></li>
+                            <li>Early Birds (10am-12pm) <span class="deal-badge">10%</span></li>
+                            <li>Referral <span class="deal-badge">10% + Gift</span></li>
+                            <li>Regular Customer <span class="deal-badge">5%-30%</span></li>
+                            <li>First Time Visit <span class="deal-badge">10%</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Promos Card -->
+                    <div class="deal-card">
+                        <h3>Promos</h3>
+                        <ul class="deal-list">
+                            <li>Facial Service <span class="deal-badge">FREE 15min massage</span></li>
+                            <li>Hair & Nail Combo <span class="deal-badge">15% off</span></li>
+                            <li>Family Package <span class="deal-badge">50% off kids</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Color Packages -->
+                    <div class="deal-card">
+                        <h3>Color Packages</h3>
+                        <ul class="deal-list">
+                            <li>Short Hair Refresh <span class="deal-badge">$300</span></li>
+                            <li>Long Hair Refresh <span class="deal-badge">$450</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Blonde Packages -->
+                <h3 style="color: var(--gold); margin: 4rem 0 2rem; text-align: center; font-size: 2rem;">✨ Everlasting Blondy Packages ✨</h3>
+                <div class="combo-grid">
+                    <div class="combo-card">
+                        <h4>Short Hair</h4>
+                        <div class="combo-price">$450</div>
+                        <p>Bleaching + Toning + Cut + Blow Dry</p>
+                    </div>
+                    <div class="combo-card">
+                        <h4>Long Hair</h4>
+                        <div class="combo-price">$650</div>
+                        <p>Bleaching + Toning + Cut + Blow Dry</p>
+                    </div>
+                </div>
+
+                <!-- Annual Packages -->
+                <h3 style="color: var(--gold); margin: 4rem 0 2rem; text-align: center; font-size: 2rem;">📅 Annual Packages</h3>
+                <div class="annual-grid">
+                    <div class="annual-card">
+                        <h4>Men's Haircuts</h4>
+                        <div class="annual-price">$650</div>
+                        <p>12 cuts per year</p>
+                    </div>
+                    <div class="annual-card">
+                        <h4>Women's Cuts</h4>
+                        <div class="annual-price">$1500</div>
+                        <p>12 cuts (short hair)</p>
+                    </div>
+                    <div class="annual-card">
+                        <h4>Women's Cuts</h4>
+                        <div class="annual-price">$1800</div>
+                        <p>12 cuts (long hair)</p>
+                    </div>
+                    <div class="annual-card">
+                        <h4>Mani & Pedi</h4>
+                        <div class="annual-price">$2000</div>
+                        <p>12 each</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section 1: Why Choose Us -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose <span>Us</span></h2>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Individual Approach</h3>
+                        <p>Free consultation and personalized recommendations for all treatments.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h3>6+ Years Experience</h3>
+                        <p>Top-quality beauty treatments in LA with proven expertise.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>High Sanitary Standards</h3>
+                        <p>All equipment sanitized, staff regularly examined.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section 2: Meet Our Team -->
+        <section class="section about-section-2" id="team">
+            <div class="container teams">
+                <div class="section-title">
+                    <h2>Meet Our <span>Team</span></h2>
+                    <p>The talented professionals behind your transformation</p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://www.1stformationsblog.co.uk/wp-content/uploads/2024/03/Shutterstock_1573404154.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="team-info">
+                            <h3>Sarah Johnson</h3>
+                            <div class="role">Master Stylist</div>
+                            <p>10+ years experience in precision cuts and color. Specializes in blondes.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://i.guim.co.uk/img/media/89ba2a87eee21970cbccd818950a8fc2b1eec559/327_85_2390_1912/master/2390.jpg?width=465&dpr=1&s=none&crop=none" alt="Maria Garcia">
+                        </div>
+                        <div class="team-info">
+                            <h3>Maria Garcia</h3>
+                            <div class="role">Nail Artist</div>
+                            <p>Russian manicure specialist. Creates stunning nail art designs.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://www.shapehairdesign.co.uk/wp-content/uploads/2017/06/Wayne-Salon-Owner-Shape-Hair-Design-Teddington-239x300.jpg" alt="David Chen">
+                        </div>
+                        <div class="team-info">
+                            <h3>David Chen</h3>
+                            <div class="role">Spa Therapist</div>
+                            <p>Expert in facials and massage therapy. Trained in advanced techniques.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram Section -->
+        <section class="instagram-section">
+            <div class="container">
+                <div class="instagram-content">
+                    <h2>Follow us on <span>Instagram</span></h2>
+                    <p>Get all the news and discounts! ✨</p>
+                    
+                    <div class="instagram-grid">
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=100&auto=format&fit=crop" alt="Instagram">
+                        <img src="https://media.allure.com/photos/68c976eeb532b41f36f2ff5c/2:3/w_2721,h_4081,c_limit/trend%20pink%20nails.jpg" alt="Instagram">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=100&auto=format&fit=crop" alt="Instagram">
+                        <img src="https://images.unsplash.com/photo-1519690889869-e705e59f72e1?q=80&w=100&auto=format&fit=crop" alt="Instagram">
+                    </div>
+                    
+                    <a href="#" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                        @wonderlandbeauty
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section with Form -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Get In <span>Touch</span></h2>
+                    <p>Ready for your transformation? Book your appointment today!</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">Service Interested In</label>
+                                <select class="form-control" id="service">
+                                    <option>Hair Services</option>
+                                    <option>Nail Services</option>
+                                    <option>Spa Services</option>
+                                    <option>Color Package</option>
+                                    <option>Annual Package</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message / Preferred Date</label>
+                                <textarea class="form-control" id="message" rows="4"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        
+                        <div class="contact-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Address:</strong><br>
+                                123 Beauty Lane, Los Angeles, CA 90001
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                <a href="tel:+12135557890">(213) 555-7890</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                <a href="mailto:hello@wonderlandbeauty.com">hello@wonderlandbeauty.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Hours:</strong><br>
+                                Mon-Sun: 10am - 7pm<br>
+                                Early Birds: 10am-12pm
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Wonderland</h4>
+                    <p>Restoring faith in wizards ✨</p>
+                    <p>Beauty salon in Los Angeles</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#deals">Special Deals</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (213) 555-7890</li>
+                        <li><i class="fas fa-envelope"></i> hello@wonderlandbeauty.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Los Angeles, CA</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <ul>
+                        <li>Mon-Sun: 10am - 7pm</li>
+                        <li>Early Birds: 10am-12pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2022 Wonderland Beauty Salon. All rights reserved. | Designed with ✨ in Los Angeles</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for contacting us! We will get back to you within 24 hours.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
